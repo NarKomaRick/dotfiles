@@ -1,0 +1,86 @@
+add_newline = false
+
+format = """
+$cmd_duration $directory$git_branch
+  $character"""
+
+[fill]
+symbol = '-'
+style = 'fg:#4a4e5a'
+
+[character]
+success_symbol = "[ ](bold fg:#5b9bf8)"
+error_symbol = "[ ](bold fg:#e06070)"
+
+[package]
+disabled = true
+
+[git_branch]
+style = "bg:#2a2c36"
+symbol = "󰘬"
+truncation_length = 12
+truncation_symbol = ""
+format = " 󰜥 [](bold fg:#2a2c36)[$symbol $branch(:$remote_branch)](fg:#8ab4f8 bg:#2a2c36)[ ](bold fg:#2a2c36)"
+
+[git_commit]
+commit_hash_length = 4
+tag_symbol = " "
+
+[git_state]
+format = '[\($state( $progress_current of $progress_total)\)]($style) '
+cherry_pick = "[PICKING](bold red)"
+
+[git_status]
+conflicted = " = "
+ahead = " > "
+behind = " < "
+diverged = " <> "
+untracked = " ? "
+stashed = " * "
+modified = " ~ "
+staged = '[+$count](fg:#6ab880)'
+renamed = " r "
+deleted = " - "
+
+[hostname]
+ssh_only = false
+format = "[•$hostname](bg:#2a2c36 bold fg:#a0a8b8)[](bold fg:#2a2c36)"
+trim_at = ".companyname.com"
+disabled = false
+
+[line_break]
+disabled = false
+
+[memory_usage]
+disabled = true
+
+[time]
+disabled = true
+
+[username]
+style_user = "bold bg:#2a2c36 fg:#a0a8b8"
+style_root = "red bold"
+format = "[](bold fg:#2a2c36)[$user]($style)"
+disabled = false
+show_always = true
+
+[directory]
+home_symbol = " "
+read_only = "  "
+style = "bg:#1e2028 fg:#8ab4f8"
+truncation_length = 2
+truncation_symbol = ".../"
+format = '[](bold fg:#1e2028)[󰉋 → $path]($style)[](bold fg:#1e2028)'
+
+[directory.substitutions]
+"Desktop" = "  "
+"Documents" = "  "
+"Downloads" = "  "
+"Music" = " 󰎈 "
+"Pictures" = "  "
+"Videos" = "  "
+"GitHub" = " 󰊤 "
+
+[cmd_duration]
+min_time = 0
+format = '[](bold fg:#2a2c36)[󰪢 $duration](bold bg:#2a2c36 fg:#7aa0d4)[](bold fg:#2a2c36)'

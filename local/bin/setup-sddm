@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e
+
+echo "Installing SDDM theme..."
+
+# Copy theme
+sudo mkdir -p /usr/share/sddm/themes/necrych-dark
+sudo cp ~/.config/sddm-theme/* /usr/share/sddm/themes/necrych-dark/
+
+# Create SDDM config
+sudo mkdir -p /etc/sddm.conf.d
+sudo tee /etc/sddm.conf.d/theme.conf > /dev/null << 'EOF'
+[Theme]
+Current=necrych-dark
+
+[General]
+InputMethod=
+EOF
+
+# Switch display manager
+echo "Switching from GDM to SDDM..."
+sudo systemctl disable gdm
+sudo systemctl enable sddm
+
+echo "Done! SDDM will be active after reboot."
+echo "To test: sudo sddm --test-mode"

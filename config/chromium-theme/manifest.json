@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "version": "1.0",
+    "name": "Necrych Dark Blue",
+    "description": "Gray-black-blue minimal theme",
+    "theme": {
+        "colors": {
+            "frame":                  [14, 14, 18],
+            "frame_inactive":         [10, 10, 14],
+            "frame_incognito":        [18, 18, 24],
+            "frame_incognito_inactive": [10, 10, 14],
+            "toolbar":                [20, 20, 26],
+            "tab_background_inactive": [14, 14, 18],
+            "tab_background_active":   [28, 30, 38],
+            "tab_text":               [160, 168, 184],
+            "background_tab_text":    [74, 78, 90],
+            "bookmark_text":          [160, 168, 184],
+            "ntp_background":         [14, 14, 18],
+            "ntp_text":               [160, 168, 184],
+            "omnibox_background":     [24, 24, 30],
+            "omnibox_text":           [160, 168, 184],
+            "button_background":      [0, 0, 0, 0]
+        },
+        "tints": {
+            "buttons":                [0.58, 0.55, 0.75],
+            "frame_incognito":        [0.58, 0.55, 0.4]
+        }
+    }
+}

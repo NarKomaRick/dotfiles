@@ -1,0 +1,106 @@
+@define-color bg rgba(14, 14, 18, 0.88);
+@define-color bg-alt rgba(30, 32, 40, 0.7);
+@define-color fg #a0a8b8;
+@define-color fg-dim #4a4e5a;
+@define-color accent #5b9bf8;
+@define-color border rgba(91, 155, 248, 0.15);
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+}
+
+.control-center {
+    background: @bg;
+    border: 1px solid @border;
+    border-radius: 10px;
+    padding: 8px;
+    color: @fg;
+}
+
+.notification-row {
+    outline: none;
+}
+
+.notification {
+    background: @bg-alt;
+    border-radius: 8px;
+    border: 1px solid @border;
+    margin: 3px 0;
+    padding: 6px;
+    color: @fg;
+}
+
+.notification-content {
+    margin: 4px;
+}
+
+.summary {
+    font-weight: bold;
+    color: @fg;
+}
+
+.body {
+    color: @fg-dim;
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    color: @fg-dim;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.close-button:hover {
+    color: #e06070;
+}
+
+.notification-default-action:hover,
+.notification-action:hover {
+    background: @bg-alt;
+    border-radius: 6px;
+}
+
+.widget-title {
+    color: @fg;
+    font-size: 13px;
+    margin: 4px;
+}
+
+.widget-title button {
+    background: @bg-alt;
+    border: 1px solid @border;
+    border-radius: 6px;
+    color: @accent;
+    padding: 3px 10px;
+}
+
+.widget-title button:hover {
+    background: @accent;
+    color: @bg;
+}
+
+.widget-dnd {
+    margin: 4px;
+    padding: 4px;
+    color: @fg;
+}
+
+.widget-dnd > switch {
+    border-radius: 6px;
+    background: @bg-alt;
+    border: 1px solid @border;
+}
+
+.widget-dnd > switch:checked {
+    background: @accent;
+}
+
+.widget-mpris {
+    background: @bg-alt;
+    border-radius: 8px;
+    border: 1px solid @border;
+    padding: 6px;
+    margin: 3px 0;
+}

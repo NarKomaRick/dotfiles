@@ -1,0 +1,104 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(14, 14, 18, 0.75);
+    border-bottom: 1px solid rgba(91, 155, 248, 0.15);
+    color: #a0a8b8;
+}
+
+#workspaces,
+#window,
+#clock,
+#pulseaudio,
+#bluetooth,
+#network,
+#language,
+#tray,
+#custom-notification {
+    padding: 0 10px;
+    margin: 0;
+}
+
+/* Workspaces */
+#workspaces button {
+    color: #4a4e5a;
+    padding: 0 5px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.active {
+    color: #5b9bf8;
+    border-bottom: 2px solid #5b9bf8;
+}
+
+#workspaces button:hover {
+    color: #8ab4f8;
+    background: transparent;
+}
+
+/* Window */
+#window {
+    color: #5a5e6a;
+}
+
+/* Clock */
+#clock {
+    color: #c0c8d8;
+}
+
+/* Language */
+#language {
+    color: #5b9bf8;
+}
+
+/* Audio */
+#pulseaudio {
+    color: #8ab4f8;
+}
+
+#pulseaudio.muted {
+    color: #3a3e4a;
+}
+
+/* Network */
+#network {
+    color: #7aa0d4;
+}
+
+#network.disconnected {
+    color: #e06070;
+}
+
+/* Tray */
+#tray {
+    margin-right: 2px;
+}
+
+/* Bluetooth */
+#bluetooth {
+    color: #5b9bf8;
+}
+
+#bluetooth.disabled {
+    color: #3a3e4a;
+}
+
+/* Notifications */
+#custom-notification {
+    color: #7aa0d4;
+}
+
+/* Tooltip */
+tooltip {
+    background: rgba(14, 14, 18, 0.9);
+    border: 1px solid rgba(91, 155, 248, 0.2);
+    border-radius: 6px;
+    color: #a0a8b8;
+}

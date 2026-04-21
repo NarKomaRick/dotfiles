@@ -1,0 +1,58 @@
+/**
+ * @name Necrych Dark
+ * @description Gray-black-blue minimal theme
+ * @author necrych
+ * @version 1.0
+ */
+
+:root {
+    --bg-primary: #0e0e12;
+    --bg-secondary: #141418;
+    --bg-tertiary: #1a1a22;
+    --bg-accent: #2a2c36;
+    --text-primary: #a0a8b8;
+    --text-secondary: #6a6e7a;
+    --text-muted: #4a4e5a;
+    --accent: #5b9bf8;
+    --accent-hover: #8ab4f8;
+}
+
+/* Main backgrounds */
+.theme-dark {
+    --background-primary: var(--bg-primary) !important;
+    --background-secondary: var(--bg-secondary) !important;
+    --background-secondary-alt: var(--bg-tertiary) !important;
+    --background-tertiary: var(--bg-tertiary) !important;
+    --background-accent: var(--bg-accent) !important;
+    --background-floating: var(--bg-secondary) !important;
+    --background-modifier-hover: rgba(91, 155, 248, 0.06) !important;
+    --background-modifier-active: rgba(91, 155, 248, 0.1) !important;
+    --background-modifier-selected: rgba(91, 155, 248, 0.12) !important;
+    --channeltextarea-background: var(--bg-tertiary) !important;
+    --text-normal: var(--text-primary) !important;
+    --text-muted: var(--text-muted) !important;
+    --header-primary: #c0c8d8 !important;
+    --header-secondary: var(--text-secondary) !important;
+    --interactive-normal: var(--text-secondary) !important;
+    --interactive-hover: var(--text-primary) !important;
+    --interactive-active: var(--accent) !important;
+    --brand-experiment: var(--accent) !important;
+    --brand-experiment-560: var(--accent) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-accent);
+    border-radius: 3px;
+}
+
+/* Remove unnecessary borders */
+.theme-dark .sidebar_e031be {
+    border-right: none !important;
+}

@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Necrych Dark
+Description=Minimal dark blue theme
+Author=necrych
+Version=1.0
+Type=sddm-theme
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations

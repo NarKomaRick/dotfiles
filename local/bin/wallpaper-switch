@@ -1,0 +1,31 @@
+#!/bin/bash
+WALLDIR="$HOME/Изображения/Wallpapers"
+CURRENT="$HOME/.cache/current_wallpaper"
+
+# Get all wallpapers
+mapfile -t walls < <(find "$WALLDIR" -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" -o -name "*.webp" \) | sort)
+
+[[ ${#walls[@]} -eq 0 ]] && notify-send "Wallpaper" "No wallpapers found in $WALLDIR" && exit 1
+
+# Get current wallpaper index
+current_file=""
+[[ -f "$CURRENT" ]] && current_file=$(cat "$CURRENT")
+
+# Find next wallpaper
+next_idx=0
+for i in "${!walls[@]}"; do
+    if [[ "${walls[$i]}" == "$current_file" ]]; then
+        next_idx=$(( (i + 1) % ${#walls[@]} ))
+        break
+    fi
+done
+
+wall="${walls[$next_idx]}"
+echo "$wall" > "$CURRENT"
+
+# Apply
+hyprctl hyprpaper unload all
+hyprctl hyprpaper preload "$wall"
+hyprctl hyprpaper wallpaper ", $wall"
+
+notify-send "Wallpaper" "$(basename "$wall")" -t 2000

@@ -1,0 +1,7 @@
+#!/bin/bash
+exec google-chrome-stable \
+    --ozone-platform=wayland \
+    --enable-features=UseOzonePlatform,WebUIDarkMode \
+    --force-dark-mode \
+    --gtk-version=4 \
+    "$@"

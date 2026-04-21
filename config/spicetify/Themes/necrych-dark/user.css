@@ -1,0 +1,16 @@
+:root {
+    --font-family: "JetBrainsMono Nerd Font", monospace;
+    --border-radius: 8px;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-thumb {
+    background: #2a2c36;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
