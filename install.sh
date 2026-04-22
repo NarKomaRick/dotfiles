@@ -37,11 +37,12 @@ PACMAN_PKGS=(
     grim slurp swappy
     # Fonts
     ttf-jetbrains-mono-nerd noto-fonts
-    # Theme & cursor
-    graphite-gtk-theme bibata-cursor-theme-bin
+    # Theme & cursor & icons
+    graphite-gtk-theme bibata-cursor-theme-bin papirus-icon-theme
     # System
     bluez bluez-utils blueman
     brightnessctl playerctl gammastep
+    nm-connection-editor pavucontrol
     # File manager
     dolphin
     # Utils
@@ -106,7 +107,7 @@ mkdir -p "$BACKUP_DIR"
 
 CONFIGS=(
     hypr waybar rofi swaync kitty fish fastfetch
-    btop cava swappy gammastep gtk-3.0 gtk-4.0
+    btop cava swappy gammastep gtk-3.0 gtk-4.0 qt6ct
     chromium-theme sddm-theme Vencord spicetify
     "Code/User"
 )
@@ -129,7 +130,7 @@ done_
 info "Installing configs..."
 
 # .config directories
-for dir in hypr waybar rofi swaync kitty fish fastfetch btop cava swappy gammastep gtk-3.0 gtk-4.0 chromium-theme sddm-theme; do
+for dir in hypr waybar rofi swaync kitty fish fastfetch btop cava swappy gammastep gtk-3.0 gtk-4.0 qt6ct chromium-theme sddm-theme; do
     step "config: $dir"
     rm -rf "$HOME/.config/$dir"
     cp -r "$DOTFILES/config/$dir" "$HOME/.config/$dir"
@@ -165,11 +166,22 @@ done_
 
 # ─── PATH ───────────────────────────────────────────────
 
-if ! echo "$PATH" | grep -q "$HOME/.local/bin"; then
-    info "Adding ~/.local/bin to PATH in .zshrc..."
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshrc"
-    done_
+info "Ensuring ~/.local/bin is in PATH..."
+
+# Add to .zshenv so Hyprland and non-interactive shells see it too
+if [ -f "$HOME/.zshenv" ]; then
+    if ! grep -q '\.local/bin' "$HOME/.zshenv"; then
+        echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshenv"
+        step "added to .zshenv"
+    else
+        step ".zshenv already has ~/.local/bin"
+    fi
+else
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zshenv"
+    step "created .zshenv with PATH"
 fi
+
+done_
 
 # ─── Services ───────────────────────────────────────────
 

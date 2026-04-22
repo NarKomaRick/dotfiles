@@ -90,6 +90,28 @@ window#waybar {
     color: #3a3e4a;
 }
 
+/* Battery */
+#battery {
+    color: #8ab4f8;
+}
+
+#battery.warning {
+    color: #f0c060;
+}
+
+#battery.critical {
+    color: #e06070;
+}
+
+#battery.charging {
+    color: #80c080;
+}
+
+/* Backlight */
+#backlight {
+    color: #7aa0d4;
+}
+
 /* Notifications */
 #custom-notification {
     color: #7aa0d4;

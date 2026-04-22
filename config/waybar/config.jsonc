@@ -15,7 +15,9 @@
         "tray",
         "hyprland/language",
         "bluetooth",
+        "backlight",
         "pulseaudio",
+        "battery",
         "network",
         "custom/notification"
     ],
@@ -75,6 +77,24 @@
         "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power} W"
+    },
+
+    "backlight": {
+        "format": "󰃟 {percent}%",
+        "tooltip": false
     },
 
     "custom/notification": {
